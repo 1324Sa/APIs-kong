@@ -1,0 +1,708 @@
+
+
+                                   (((((((                                      
+                                (((((((((((((                                   
+                              ((((((((((((((((((*                               
+                             ((((((((((((((((((((((                             
+                           (((((((  ((((((((((((((                              
+                          ((((((((((   (((((((((((((                            
+                        /(((((((((((((/  (((((((((((                            
+
+Completed Setting up Lab Environment.
+
+INIT script is done!
+KongEduLab:~/KDLL-204$ http -h get localhost:8001
+HTTP/1.1 200 OK
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Origin: https://8a28c51f51e62ed3c22aba7d-64995624973aa7b31bb6382f.rp.strigo.io
+Connection: keep-alive
+Content-Length: 25781
+Content-Type: application/json; charset=utf-8
+Date: Thu, 23 Oct 2025 16:45:06 GMT
+Server: kong/3.4.3.21-enterprise-edition
+X-Kong-Admin-Latency: 6
+X-Kong-Admin-Request-ID: iarZfn2ic9GXypr4kO2nJWC5r84HIEIf
+vary: Origin
+
+KongEduLab:~/KDLL-204$ http -b localhost:8001/routes
+{
+    "data": [],
+    "next": null}
+
+
+KongEduLab:~/KDLL-204$ http -b localhost:8001/services 
+{
+    "data": [],
+    "next": null
+}
+
+
+KongEduLab:~/KDLL-204$ http localhost:3000/transactions
+HTTP/1.1 200 OK
+Access-Control-Allow-Credentials: true
+Cache-Control: no-cache
+Connection: keep-alive
+Content-Length: 517
+Content-Type: application/json; charset=utf-8
+Date: Thu, 23 Oct 2025 16:45:46 GMT
+ETag: W/"205-u4o2XSHOR6oYVCAyD/5BTbm6Xgk"
+Expires: -1
+Keep-Alive: timeout=5
+Pragma: no-cache
+Vary: Origin, Accept-Encoding
+X-Content-Type-Options: nosniff
+X-Powered-By: Express
+
+[
+    {
+        "amount": 10.2,
+        "currency": "EUR",
+        "destination": "GR872659435350353",
+        "id": "b88f7029-fa93-41a5-9462-4884e544bf63",
+        "senderName": "Max Mustermann",
+        "source": "DE8412325587359375895",
+        "subject": "The money we have talked about"
+    },
+    {
+        "amount": 10000,
+        "currency": "EUR",
+        "destination": "GR872559435350353",
+        "id": "143aadce-f995-4503-ba6e-01ed01c6af88",
+        "senderName": "Mister Smith",
+        "source": "UK8412325587359375895",
+        "subject": "Invoice #34078ja"
+    }
+]
+
+
+KongEduLab:~/KDLL-204$ inso --version
+8.6.1
+KongEduLab:~/KDLL-204$ tree .insomnia
+.insomnia
+├── ApiSpec
+│   └── spc_ca6fcf7d10394f5b93663bf29b301e73.yml
+├── Environment
+│   ├── env_6314879a72bad3aae58da44d2b79e6baf276045e.yml
+│   ├── env_95ee49e28cf04cd7844db894c225fb1b.yml
+│   ├── env_env_6314879a72bad3aae58da44d2b79e6baf276045e_sub.yml
+│   └── env_env_6314879a72bad3aae58da44d2b79e6baf276045e_sub__2bf0fa1d.yml
+├── Request
+│   ├── req_1d701591b883442eaa22d0237451087a.yml
+│   ├── req_41bbd2fb6a39471188bff30201f7010c.yml
+│   ├── req_55ab19446a28468da333ca9e296301a6.yml
+│   ├── req_61451122e5a84bb4a07efe609b061843.yml
+│   ├── req_67d0ad47dfac454ab177d1c3ac0b3423.yml
+│   ├── req_7c196e5d82bd4d3fac0465bfcaed36b4.yml
+│   ├── req_aff22b43eaaf44528d264b0b781cc445.yml
+│   ├── req_b069441b08574a8fabc27610ce2ebd77.yml
+│   ├── req_d31b5859cdf04b1e8530affef19fb2f6.yml
+│   ├── req_d9d0838335d7436fa7568f82d4980d03.yml
+│   ├── req_e595bff6bf344d1eae98ae3b454fca4e.yml
+│   ├── req_f2707f8632ee44ff996b4c77d6789a6e.yml
+│   ├── req_f85df57a00a946b79fa390de8237065a.yml
+│   ├── req_wrk_3bb7d2cce8874df1acc63b859f80113623ac4fbb.yml
+│   ├── req_wrk_3bb7d2cce8874df1acc63b859f80113696c324be.yml
+│   ├── req_wrk_3bb7d2cce8874df1acc63b859f801136bac61fd8.yml
+│   └── req_wrk_3bb7d2cce8874df1acc63b859f801136f7902e25.yml
+├── RequestGroup
+│   ├── fld_27d4137e2fd34caa9cbf174d458b8861.yml
+│   ├── fld_2d9a1652cfbe49bda06f565066de2701.yml
+│   └── fld_e3c2ed2a77364b4c812893cc7c9631f7.yml
+├── UnitTest
+│   ├── ut_0cb99d568d3343eb865084839e53d98b.yml
+│   ├── ut_38449266fe3a47a0952fc585b041b06d.yml
+│   └── ut_74e89eb2cf6540eb93ddfc7f7772a798.yml
+├── UnitTestSuite
+│   └── uts_9729807abb1143879655f15c8341dec4.yml
+└── Workspace
+    └── wrk_3bb7d2cce8874df1acc63b859f801136.yml
+
+7 directories, 30 files
+KongEduLab:~/KDLL-204$ cat -n .insomnia/ApiSpec/spc_ca6fcf7d10394f5b93663bf29b301e73.yml
+     1  _id: spc_ca6fcf7d10394f5b93663bf29b301e73
+     2  type: ApiSpec
+     3  parentId: wrk_3bb7d2cce8874df1acc63b859f801136
+     4  modified: 1688030221527
+     5  created: 1671035425455
+     6  fileName: Transactions API of BanKonG 1.3.0
+     7  contents: >-
+     8    openapi: 3.0.2
+     9
+    10    info:
+    11      version: 1.3.0
+    12      contact: 
+    13        email: learn@konghq.com
+    14      title: Transactions API of BanKonG
+    15      description: | 
+    16        This API provides you access to the transactions of a logged in user. You can get, create, change and delete transactions (of course always depending on permissions).
+    17
+    18    servers: 
+    19      - url: http://backend-transactions.bankong:3000
+    20        description: local sandbox environment  
+    21      # - url: http://localhost:3000
+    22      #   description: local sandbox environment  
+    23      # - url: http://bankong.service-connectivity.com/api/v1
+    24      #   description: production on multi-zone-mesh system
+    25      # - url: http://backend-transactions.bankong/api/v1
+    26      #   description: Lab environment
+    27      # - url: http://backend-transactions.bankong:3000/api/v1
+    28      #   description: local sandbox environment  
+    29
+    30    paths:
+    31      /transactions:
+    32        get:
+    33          description: Lists all transactions
+    34          summary: List all transactions
+    35          tags: 
+    36            - Transactions
+    37          operationId: "listTranactions"
+    38          responses:
+    39            "200":
+    40              description: List of transactions
+    41              content:
+    42                "application/json":
+    43                  schema:
+    44                    $ref: "#/components/schemas/TransactionsList"
+    45                  examples:
+    46                     response:
+    47                       value:
+    48                         - id: 10
+    49                           source: JA872659435350353
+    50                           senderName: Donald Duck
+    51                           destination: IR8412325587359375895
+    52                           amount: 1000.00
+    53                           currency: YEN
+    54                           subject: "Invoice #10-15/12"
+    55        post:
+    56          description: Initiate a transaction
+    57          summary: Create new transaction
+    58          tags:
+    59            - Transactions
+    60          operationId: "initiateTransaction"
+    61          requestBody:
+    62            content:
+    63              application/json; charset=utf-8:
+    64                schema:
+    65                  $ref: "#/components/schemas/Transaction"
+    66          responses:
+    67            "200":
+    68              description: initiated transaction
+    69              content:
+    70                "application/json":
+    71                  schema:
+    72                    $ref: "#/components/schemas/Transaction"
+    73
+    74      /transactions/{id}:
+    75        get:
+    76          description: Returns a post by id
+    77          summary: Get specific transaction
+    78          tags: ["Transactions"]
+    79          operationId: "getTransaction"
+    80          parameters:
+    81            - name: id
+    82              in: path
+    83              required: true
+    84              description: The transaction id.
+    85              schema:
+    86                $ref: "#/components/schemas/TransactionId"
+    87          responses:
+    88            "200":
+    89              description: Transaction received
+    90              content:
+    91                "application/json":
+    92                  schema:
+    93                    $ref: "#/components/schemas/Transaction"
+    94            "404":
+    95              description: Transaction not found
+    96        # patch
+    97        #   description: Change a transaction
+    98        #   summary: Update a transaction
+    99        #   tags: ["Transactions"]
+   100        #   operationId: "changeTransaction"
+   101        #   requestBody:
+   102        #     content:
+   103        #       application/json; charset=utf-8:
+   104        #         schema:
+   105        #           $ref: "#/components/schemas/Transaction"
+   106        #   parameters:
+   107        #     - name: id
+   108        #       in: path
+   109        #       required: true
+   110        #       description: The transaction id.
+   111        #       schema:
+   112        #         $ref: "#/components/schemas/TransactionId"
+   113        #   responses:
+   114        #     "200":
+   115        #       description: Transaction changed
+   116        #       content:
+   117        #         "application/json":
+   118        #           schema:
+   119        #             $ref: "#/components/schemas/Transaction"
+   120        #     "404":
+   121        #       description: Transaction not found
+   122        delete:
+   123          description: Cancel a transaction
+   124          summary: Cancel a transaction
+   125          tags: ["Transactions"]
+   126          operationId: "cancelTransaction"
+   127          parameters:
+   128            - name: id
+   129              in: path
+   130              required: true
+   131              description: The transaction id.
+   132              schema:
+   133                $ref: "#/components/schemas/TransactionId"
+   134          responses:
+   135            "200":
+   136              description: Transaction cancelled
+   137              content:
+   138                "application/json":
+   139                  schema:
+   140                    $ref: "#/components/schemas/Transaction"
+   141            "404":
+   142              description: Transaction not found
+   143
+   144    components:
+   145      schemas:
+   146        TransactionId:
+   147          type: "integer"
+   148          description: "Unique identifier for the transaction. This identifier is both unique and immutable."    
+   149          example: 42
+   150        TransactionsList:
+   151          "type": "array"
+   152          "items":
+   153            $ref: "#/components/schemas/Transaction"
+   154        Transaction:
+   155          "type": "object"
+   156          "required":
+   157            - "id"
+   158            - "source"
+   159            - "senderName"
+   160            - "destination"
+   161            - "amount"
+   162            - "currency"
+   163            - "subject"
+   164          "properties":
+   165            id:
+   166              $ref: "#/components/schemas/TransactionId"
+   167            source:
+   168              type: "string"
+   169              description: "The IBAN of the sending account"
+   170              pattern: "^[a-zA-Z]{2}[0-9]{2}[a-zA-Z0-9]{4}[0-9]{7}([a-zA-Z0-9]?){0,16}$"
+   171            senderName:
+   172              type: "string"
+   173            destination:
+   174              type: "string"
+   175              description: "The IBAN of the receiving account"
+   176              pattern: "^[a-zA-Z]{2}[0-9]{2}[a-zA-Z0-9]{4}[0-9]{7}([a-zA-Z0-9]?){0,16}$"
+   177            amount:
+   178              description: "The amount of the transaction. Cannot be negative"
+   179              type: number
+   180              minimum: 0.01
+   181              multipleOf: 0.01
+   182            currency:
+   183              description: "A code allocated to a currency by a Maintenance Agency under an international identification scheme, as described in the latest edition of the international standard ISO 4217"
+   184              type: "string"
+   185              pattern: "^[A-Z]{3,3}$"
+   186            subject:
+   187              type: "string"
+   188              description: "Description that may be available for the statement fee."
+   189              minLength: 0
+   190              maxLength: 128
+   191    tags:
+   192      - name: Transactions
+   193        description: A tag
+   194  contentType: yaml
+KongEduLab:~/KDLL-204$ inso lint spec
+✔ Select an API Specification · Transactions API of BanKonG 1.3.0 - spc_ca6fcf
+No linting errors or warnings.                                                                        
+KongEduLab:~/KDLL-204$ inso lint spec spc_ca6fc
+No linting errors or warnings.                                                                        
+KongEduLab:~/KDLL-204$ echo $?
+0
+KongEduLab:~/KDLL-204$ git checkout origin/broken -- .insomnia
+KongEduLab:~/KDLL-204$ inso lint spec spc_ca6fc
+
+ FATAL  16 lint errors found.                                                                         
+
+
+
+ WARN  1 lint warnings found.                                                                         
+
+
+22:7 - Error - oas3-schema - Property "null" is not expected to be here. - paths.null                 
+24:5 - Error - oas3-schema - "~1transactions" property type must be object. - paths./transactions     
+25:18 - Error - parser - Bad indentation of a mapping entry -                                         
+25:41 - Error - parser - Incomplete explicit mapping pair; a key node is missed -                     
+25:56 - Error - parser - Bad indentation of a mapping entry -                                         
+25:78 - Error - parser - Incomplete explicit mapping pair; a key node is missed -                     
+25:90 - Error - parser - Bad indentation of a mapping entry -                                         
+25:91 - Error - parser - Incomplete explicit mapping pair; a key node is missed -                     
+25:101 - Error - parser - Bad indentation of a mapping entry -                                        
+26:18 - Error - parser - Can not read a block mapping entry; a multiline key may not be an implicit key - 
+26:18 - Error - parser - Bad indentation of a mapping entry -                                         
+26:36 - Error - parser - Incomplete explicit mapping pair; a key node is missed -                     
+26:53 - Error - parser - Bad indentation of a mapping entry -                                         
+26:54 - Error - parser - Incomplete explicit mapping pair; a key node is missed -                     
+43:5 - Error - parser - Bad indentation of a mapping entry -                                          
+47:9 - Error - parser - Mapping key must be a string scalar rather than object - paths.               
+142:22 - Warning - oas3-unused-component - Potentially unused component has been detected. - components.schemas.TransactionsList
+Errors found, failing lint.                                                                           
+KongEduLab:~/KDLL-204$ echo $?
+1
+KongEduLab:~/KDLL-204$ ls .insomnia/UnitTestSuite/
+uts_9729807abb1143879655f15c8341dec4.yml
+KongEduLab:~/KDLL-204$ inso run test uts_9729 --env localdev
+
+
+  Unit Test Suite
+    1) Get Specific Transaction Returns 201
+    2) List Transactions Returns 201
+    3) Patch Transaction Returns 201
+
+
+  0 passing (5s)
+  3 failing
+
+  1) Unit Test Suite
+       Get Specific Transaction Returns 201:
+
+      AssertionError: expected 200 to equal 201
+      + expected - actual
+
+      -200
+      +201
+      
+      at Context.<anonymous> (/tmp/insomnia-testing/0.034104554598802794-test.ts:11:33)
+
+  2) Unit Test Suite
+       List Transactions Returns 201:
+
+      AssertionError: expected 200 to equal 201
+      + expected - actual
+
+      -200
+      +201
+      
+      at Context.<anonymous> (/tmp/insomnia-testing/0.034104554598802794-test.ts:18:33)
+
+  3) Unit Test Suite
+       Patch Transaction Returns 201:
+
+      AssertionError: expected 200 to equal 201
+      + expected - actual
+
+      -200
+      +201
+      
+      at Context.<anonymous> (/tmp/insomnia-testing/0.034104554598802794-test.ts:25:33)
+
+
+
+KongEduLab:~/KDLL-204$ git checkout origin/main -- .insomnia
+KongEduLab:~/KDLL-204$ ls .insomnia/UnitTestSuite/
+uts_9729807abb1143879655f15c8341dec4.yml
+KongEduLab:~/KDLL-204$ inso run test uts_9729 --env localdev
+
+
+  Unit Test Suite
+    ✔ Get Specific Transaction Returns 200 (385ms)
+    ✔ List Transactions Returns 200
+    ✔ Patch Transaction Returns 200
+
+
+  3 passing (426ms)
+
+KongEduLab:~/KDLL-204$ echo $?
+0
+KongEduLab:~/KDLL-204$ inso run test
+✔ Select a document or unit test suite · Transactions API of BanKonG 1.3.0 - spc_ca6fcf
+✔ Select an environment · localdev - env_95ee49e28c
+
+
+  Unit Test Suite
+    ✔ Get Specific Transaction Returns 200 (362ms)
+    ✔ List Transactions Returns 200
+    ✔ Patch Transaction Returns 200
+
+
+  3 passing (397ms)
+
+KongEduLab:~/KDLL-204$ git checkout origin/broken -- .insomnia
+KongEduLab:~/KDLL-204$ ls .insomnia/UnitTestSuite/
+uts_9729807abb1143879655f15c8341dec4.yml
+KongEduLab:~/KDLL-204$ inso run test uts_9729 --env localdev
+
+
+  Unit Test Suite
+    1) Get Specific Transaction Returns 201
+    2) List Transactions Returns 201
+    3) Patch Transaction Returns 201
+
+
+  0 passing (382ms)
+  3 failing
+
+  1) Unit Test Suite
+       Get Specific Transaction Returns 201:
+
+      AssertionError: expected 200 to equal 201
+      + expected - actual
+
+      -200
+      +201
+      
+      at Context.<anonymous> (/tmp/insomnia-testing/0.3549734667353639-test.ts:11:33)
+
+  2) Unit Test Suite
+       List Transactions Returns 201:
+
+      AssertionError: expected 200 to equal 201
+      + expected - actual
+
+      -200
+      +201
+      
+      at Context.<anonymous> (/tmp/insomnia-testing/0.3549734667353639-test.ts:18:33)
+
+  3) Unit Test Suite
+       Patch Transaction Returns 201:
+
+      AssertionError: expected 200 to equal 201
+      + expected - actual
+
+      -200
+      +201
+      
+      at Context.<anonymous> (/tmp/insomnia-testing/0.3549734667353639-test.ts:25:33)
+
+
+
+KongEduLab:~/KDLL-204$ echo $?
+1
+KongEduLab:~/KDLL-204$ git checkout origin/main -- .insomnia
+KongEduLab:~/KDLL-204$ inso export spec spc_ca6fc --output inso/bankong-openapi.yaml
+Specification exported to "/home/ubuntu/KDLL-204/inso/bankong-openapi.yaml".                          
+KongEduLab:~/KDLL-204$ head inso/bankong-openapi.yaml
+openapi: 3.0.2
+info:
+  version: 1.3.0
+  contact: 
+    email: learn@konghq.com
+  title: Transactions API of BanKonG
+  description: | 
+    This API provides you access to the transactions of a logged in user. You can get, create, change and delete transactions (of course always depending on permissions).
+
+servers: 
+KongEduLab:~/KDLL-204$ inso generate config inso/bankong-openapi.yaml \
+    -o deck/bankong-deck.yaml
+
+ WARN  Kong config generation has been moved to decK CLI, https://github.com/Kong/deck                
+
+Configuration generated to "/home/ubuntu/KDLL-204/deck/bankong-deck.yaml".                            
+KongEduLab:~/KDLL-204$ head deck/bankong-deck.yaml
+_format_version: "1.1"
+services:
+  - name: Transactions_API_of_BanKonG
+    protocol: http
+    host: backend-transactions.bankong
+    port: 3000
+    path: /
+    plugins: []
+    routes:
+      - tags: &a1
+KongEduLab:~/KDLL-204$ deck file convert --from kong-gateway-2.x --to kong-gateway-3.x \
+  --input-file deck/bankong-deck.yaml \
+  --output-file deck/bankong-deck-base.yaml
+From the 'deck/bankong-deck.yaml' config file,
+4 unsupported routes' paths format with Kong version 3.0
+or above were detected. Some of these routes are (not an exhaustive list):
+
+Transactions_API_of_BanKonG-listTranactions
+Transactions_API_of_BanKonG-initiateTransaction
+Transactions_API_of_BanKonG-getTransaction
+Transactions_API_of_BanKonG-cancelTransaction
+
+Kong gateway versions 3.0 and above require that regular expressions
+start with a '~' character to distinguish from simple prefix match.
+In order to make these paths compatible with 3.x, a '~' prefix has been added.
+
+From the 'deck/bankong-deck.yaml' config file,
+the _format_version field has been migrated from '1.1' to '3.0'.
+These automatic changes may not be correct or exhaustive enough, please
+perform a manual audit of the config file.
+
+For related information, please visit:
+https://docs.konghq.com/deck/latest/3.0-upgrade
+
+KongEduLab:~/KDLL-204$ head deck/bankong-deck-base.yaml
+_format_version: "3.0"
+services:
+- host: backend-transactions.bankong
+  name: Transactions_API_of_BanKonG
+  path: /
+  port: 3000
+  protocol: http
+  routes:
+  - methods:
+    - GET
+KongEduLab:~/KDLL-204$ deck gateway sync deck/bankong-deck-base.yaml --workspace prod --select-tag inso-generated 
+Warning: Workspace 'prod' specified via --workspace flag is different from workspace '' found in state file(s).
+Creating workspace prod
+creating service Transactions_API_of_BanKonG
+creating route Transactions_API_of_BanKonG-cancelTransaction
+creating route Transactions_API_of_BanKonG-initiateTransaction
+creating route Transactions_API_of_BanKonG-getTransaction
+creating route Transactions_API_of_BanKonG-listTranactions
+Summary:
+  Created: 5
+  Updated: 0
+  Deleted: 0
+KongEduLab:~/KDLL-204$ http localhost:8001/prod/services | \
+  jq '.data[].name'
+"Transactions_API_of_BanKonG"
+KongEduLab:~/KDLL-204$ http localhost:8000/transactions
+HTTP/1.1 200 OK
+Access-Control-Allow-Credentials: true
+Cache-Control: no-cache
+Connection: keep-alive
+Content-Length: 532
+Content-Type: application/json; charset=utf-8
+Date: Thu, 23 Oct 2025 17:01:27 GMT
+ETag: W/"214-Wl1YZ1XzIa5K7R8u+rMJ4QtOnk8"
+Expires: -1
+Pragma: no-cache
+Vary: Origin, Accept-Encoding
+Via: kong/3.4.3.21-enterprise-edition
+X-Content-Type-Options: nosniff
+X-Kong-Proxy-Latency: 12
+X-Kong-Upstream-Latency: 5
+X-Kong-Upstream-Status: 200
+X-Powered-By: Express
+
+[
+    {
+        "amount": 10.2,
+        "currency": "EUR",
+        "destination": "GR872659435350353",
+        "id": "b88f7029-fa93-41a5-9462-4884e544bf63",
+        "senderName": "Max Mustermann",
+        "source": "DE8412325587359375895",
+        "subject": "The money we have talked about"
+    },
+    {
+        "amount": 10.2,
+        "currency": "STG",
+        "destination": "GR872659435350353",
+        "id": "143aadce-f995-4503-ba6e-01ed01c6af88",
+        "senderName": "Max Mustermann",
+        "source": "DE8412325587359375895",
+        "subject": "The money we have talked about"
+    }
+]
+
+
+KongEduLab:~/KDLL-204$ grep -A2 tags deck/bankong-deck-base.yaml
+    tags:
+    - OAS3_import
+    - OAS3file_bankong-openapi.yaml
+--
+    tags:
+    - OAS3_import
+    - OAS3file_bankong-openapi.yaml
+--
+    tags:
+    - OAS3_import
+    - OAS3file_bankong-openapi.yaml
+--
+    tags:
+    - OAS3_import
+    - OAS3file_bankong-openapi.yaml
+  tags:
+  - OAS3_import
+  - OAS3file_bankong-openapi.yaml
+KongEduLab:~/KDLL-204$ cat > apiops/apiops.sh <<EOF
+#!/bin/bash
+
+  export red=\$(tput setaf 1)
+  export green=\$(tput setaf 2)
+  export normal=\$(tput sgr0)
+
+  inso lint spec spc_ca6fc
+  if [[ \$? -eq 0 ]]
+  then
+      printf "\n${green}Lint sucessfull.\n${normal}"
+  else
+      printf "\n${red}Lint failed. Exiting gracefully.\n${normal}"
+      exit 0
+  fi
+
+  inso run test uts_9729 --env localdev
+    if [ \$? -eq 0 ]
+    then
+        printf "\n${green}Unit tests sucessfull.\n${normal}"
+    else
+        printf "\n${red}Tests failed. Exiting gracefully.\n${normal}"
+        exit 0
+    fi
+
+  inso generate config spc_ca6fc -o apiops/deck-inso.yaml
+  deck file convert --from kong-gateway-2.x --to kong-gateway-3.x \
+    --input-file apiops/deck-inso.yaml \
+    --output-file apiops/deck-inso-v3.yaml
+
+  deck gateway validate apiops/deck-inso-v3.yaml
+EOFeck gateway sync apiops/deck-inso-v3.yaml --workspace production --select-tag inso-generated
+KongEduLab:~/KDLL-204$ chmod +x apiops/apiops.sh
+KongEduLab:~/KDLL-204$ deck gateway reset --all-workspaces
+This will delete all configuration from Kong's database.
+> Are you sure? apiops/apiops.sh
+KongEduLab:~/KDLL-204$ http localhost:8000/transactions
+HTTP/1.1 200 OK
+Access-Control-Allow-Credentials: true
+Cache-Control: no-cache
+Connection: keep-alive
+Content-Length: 532
+Content-Type: application/json; charset=utf-8
+Date: Thu, 23 Oct 2025 17:02:49 GMT
+ETag: W/"214-Wl1YZ1XzIa5K7R8u+rMJ4QtOnk8"
+Expires: -1
+Pragma: no-cache
+Vary: Origin, Accept-Encoding
+Via: kong/3.4.3.21-enterprise-edition
+X-Content-Type-Options: nosniff
+X-Kong-Proxy-Latency: 0
+X-Kong-Upstream-Latency: 6
+X-Kong-Upstream-Status: 200
+X-Powered-By: Express
+
+[
+    {
+        "amount": 10.2,
+        "currency": "EUR",
+        "destination": "GR872659435350353",
+        "id": "b88f7029-fa93-41a5-9462-4884e544bf63",
+        "senderName": "Max Mustermann",
+        "source": "DE8412325587359375895",
+        "subject": "The money we have talked about"
+    },
+    {
+        "amount": 10.2,
+        "currency": "STG",
+        "destination": "GR872659435350353",
+        "id": "143aadce-f995-4503-ba6e-01ed01c6af88",
+        "senderName": "Max Mustermann",
+        "source": "DE8412325587359375895",
+        "subject": "The money we have talked about"
+    }
+]
+
+
+KongEduLab:~/KDLL-204$ git checkout origin/broken -- .insomnia
+KongEduLab:~/KDLL-204$ deck reset --all-workspaces
+Info: 'deck reset' functionality has moved to 'deck gateway reset' and will be removed
+in a future MAJOR version of deck. Migration to 'deck gateway reset' is recommended.
+This will delete all configuration from Kong's database.
+> Are you sure? apiops/apiops.sh
+KongEduLab:~/KDLL-204$ git checkout origin/main -- .insomnia
+KongEduLab:~/KDLL-204$ 
